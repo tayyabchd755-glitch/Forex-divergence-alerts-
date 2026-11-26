@@ -33,3 +33,11 @@ jobs:
           git add alert_state.json
           git diff --cached --quiet || git commit -m "Update alert history"
           git push
+      - name: Test Discord webhook
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" \
+            -d '{"content":"Test message: GitHub Actions to Discord connection is working."}' \
+            "$DISCORD_WEBHOOK_URL"
